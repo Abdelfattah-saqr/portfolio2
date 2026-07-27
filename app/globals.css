@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette */
+  --bg: #020617; /* primary background */
+  --bg-2: #071026;
+  --glass: rgba(255,255,255,0.04);
+
+  --primary: #2563EB;
+  --accent: #38BDF8;
+
+  --text: #FFFFFF;
+  --muted: #94A3B8;
+  --border-glow: rgba(59,130,246,0.25);
+
+  /* Fonts will be set by next/font in layout.tsx to these CSS variables */
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-head: "Space Grotesk", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono";
+}
+
+.terminal-pill {
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: rgba(2, 8, 23, 0.72);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.08);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+}
+
+.terminal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(37, 99, 235, 0.15));
+  color: #e0f2fe;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+.cyber-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  padding: 0.68rem 0.9rem;
+}
+
+.terminal-glow {
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.16), 0 0 40px rgba(37, 99, 235, 0.08);
+}
+
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
+  opacity: 0.25;
+}
+
+/* Reset & base adjustments */
+html, body, #__next {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(34,211,238,0.12), transparent 24%),
+    radial-gradient(circle at 80% 0%, rgba(37,99,235,0.16), transparent 28%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(34,211,238,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.06) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.14;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), transparent 95%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.02), transparent);
+  mix-blend-mode: screen;
+  opacity: 0.18;
+}
+
+/* Neon ambient glow layer (subtle animated) */
+@keyframes neonPulse {
+  0% { filter: drop-shadow(0 0 6px rgba(56,189,248,0.06)); }
+  50% { filter: drop-shadow(0 0 18px rgba(56,189,248,0.08)); }
+  100% { filter: drop-shadow(0 0 6px rgba(56,189,248,0.06)); }
+}
+
+.neon-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: neonPulse 6s ease-in-out infinite;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border-glow);
+  border-radius: 14px;
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+}
+
+/* Soft neon text / element glow */
+.neon-glow {
+  text-shadow: 0 6px 20px rgba(37,99,235,0.12), 0 2px 8px rgba(56,189,248,0.04);
+}
+
+/* Floating objects for decor */
+@keyframes floatY {
+  0% { transform: translateY(0px) translateX(0) rotateZ(0deg); }
+  50% { transform: translateY(-8px) translateX(2px) rotateZ(0.6deg); }
+  100% { transform: translateY(0px) translateX(0) rotateZ(0deg); }
+}
+
+.floating {
+  animation: floatY 6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Blur reveal for images & sections */
+@keyframes blurReveal {
+  0% { opacity: 0; filter: blur(16px); transform: translateY(8px) scale(0.995); }
+  100% { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); }
+}
+
+.reveal {
+  animation: blurReveal 700ms cubic-bezier(.2,.9,.3,1) both;
+}
+
+/* Magnetic button effect (requires JS to follow cursor) */
+.magnetic {
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms;
+  will-change: transform;
+}
+
+.magnetic:focus {
+  outline: 2px solid rgba(56,189,248,0.14);
+  outline-offset: 4px;
+}
+
+/* Magnetic primary button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(37,99,235,0.12), rgba(56,189,248,0.06));
+  border: 1px solid rgba(37,99,235,0.18);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 10px 30px rgba(37,99,235,0.12);
+}
+
+/* Sticky glass navbar */
+.nav-glass {
+  position: sticky;
+  top: 12px;
+  margin: 12px;
+  z-index: 60;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(59,130,246,0.08);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Hero image frame */
+.hero-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 20px 60px rgba(2,6,23,0.7);
+}
+
+/* Cards layout */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Typography helpers */
+.h1 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* Stats mono */
+.stat {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+/* Image hover: subtle scale + glow */
+.img-hover {
+  transition: transform 380ms cubic-bezier(.2,.9,.3,1), filter 380ms;
+}
+
+.img-hover:hover {
+  transform: scale(1.02);
+  filter: brightness(1.06) saturate(1.05);
+}
+
+/* Mouse parallax container utility (use data attributes in JS) */
+.parallax-layer {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* Accessibility & focus rings */
+:focus {
+  outline: none;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid rgba(56,189,248,0.14);
+  outline-offset: 4px;
+}
+
+/* Form inputs */
+.input-glass {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+/* Utility small helpers */
+.kicker {
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+}
+
+.muted { color: var(--muted); }
+
+/* Custom scrollbar for large screens */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.04); border-radius: 999px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* Small devices adjustments */
+@media (max-width: 640px) {
+  .nav-glass { margin: 8px; padding: 8px 10px; }
+}
+
+/* Utility for small blurred badges */
+.badge-glass {
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Selection */
+::selection { background: var(--primary); color: #fff; }
+
+/* Ensure images and video are responsive */
+img, video { max-width: 100%; height: auto; display: block; }
